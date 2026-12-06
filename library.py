@@ -69,6 +69,33 @@ def display_available_books(books):
 
 
 actions["3"] = display_available_books
+
+
+
+
+
+def search_book(books):
+    query = input("Enter Book ID, title or author to search: ").strip().lower()
+    if not query:
+        print("Search term cannot be empty.")
+        return
+
+    results = {
+        bid: b for bid, b in books.items()
+        if query == bid.lower()
+        or query in b["title"].lower()
+        or query in b["author"].lower()
+    }
+
+    if not results:
+        print("No matching books found.")
+        return
+
+    print(f"\nFound {len(results)} book(s):")
+    print_table(results)
+
+
+actions["2"] = search_book
 # ===== FEATURES GO ABOVE THIS LINE =====
 
 
