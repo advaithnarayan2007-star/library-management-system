@@ -96,6 +96,36 @@ def search_book(books):
 
 
 actions["2"] = search_book
+
+
+
+
+
+
+def update_availability(books):
+    book_id = input("Enter Book ID to update: ").strip()
+    if book_id not in books:
+        print("Book not found.")
+        return
+
+    book = books[book_id]
+    current = "Available" if book["available"] else "Issued"
+    print(f"'{book['title']}' is currently: {current}")
+
+    choice = input("Set status to (A)vailable or (I)ssued? ").strip().lower()
+    if choice == "a":
+        book["available"] = True
+    elif choice == "i":
+        book["available"] = False
+    else:
+        print("Invalid choice. No changes made.")
+        return
+
+    save_books(books)
+    print("Availability updated successfully.")
+
+
+actions["4"] = update_availability
 # ===== FEATURES GO ABOVE THIS LINE =====
 
 
