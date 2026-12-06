@@ -24,6 +24,27 @@ def save_books(books):
 
 actions = {}
 
+def add_book(books):
+    book_id = input("Enter Book ID: ").strip()
+    if not book_id:
+        print("Book ID cannot be empty.")
+        return
+    if book_id in books:
+        print(f"A book with ID '{book_id}' already exists.")
+        return
+
+    title = input("Enter title: ").strip()
+    author = input("Enter author: ").strip()
+    if not title or not author:
+        print("Title and author cannot be empty.")
+        return
+
+    books[book_id] = {"title": title, "author": author, "available": True}
+    save_books(books)
+    print(f"Book '{title}' added successfully.")
+
+
+actions["1"] = add_book
 # ===== FEATURES GO ABOVE THIS LINE =====
 
 
