@@ -1,0 +1,55 @@
+"""Library Book Management System"""
+
+import json
+import os
+
+DATA_FILE = "books.json"
+
+
+def load_books():
+    if not os.path.exists(DATA_FILE):
+        return {}
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError):
+        print("Warning: could not read data file. Starting with an empty library.")
+        return {}
+
+
+def save_books(books):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(books, f, indent=4)
+
+
+actions = {}
+
+# ===== FEATURES GO ABOVE THIS LINE =====
+
+
+def show_menu():
+    print("\n===== Library Book Management System =====")
+    print("1. Add a book")
+    print("2. Search for a book")
+    print("3. Display available books")
+    print("4. Update book availability")
+    print("5. Exit")
+
+
+def main():
+    books = load_books()
+    while True:
+        show_menu()
+        choice = input("Enter your choice (1-5): ").strip()
+        if choice == "5":
+            print("Goodbye!")
+            break
+        action = actions.get(choice)
+        if action:
+            action(books)
+        else:
+            print("Invalid choice or feature not available yet.")
+
+
+if __name__ == "__main__":
+    main()
