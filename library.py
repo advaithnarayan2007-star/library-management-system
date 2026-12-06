@@ -45,6 +45,30 @@ def add_book(books):
 
 
 actions["1"] = add_book
+
+
+
+
+
+def print_table(books):
+    print(f"{'ID':<10}{'Title':<30}{'Author':<25}{'Status':<10}")
+    print("-" * 75)
+    for bid, b in books.items():
+        status = "Available" if b["available"] else "Issued"
+        print(f"{bid:<10}{b['title']:<30}{b['author']:<25}{status:<10}")
+    print()
+
+
+def display_available_books(books):
+    available = {bid: b for bid, b in books.items() if b["available"]}
+    if not available:
+        print("No books are currently available.")
+        return
+    print("\nAvailable books:")
+    print_table(available)
+
+
+actions["3"] = display_available_books
 # ===== FEATURES GO ABOVE THIS LINE =====
 
 
